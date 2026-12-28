@@ -2,7 +2,7 @@
 INSERT INTO
 	transactions (description)
 values
-	($ 1) RETURNING *;
+	($1) RETURNING *;
 
 -- name: CreateEntry :one
 INSERT INTO
@@ -15,11 +15,11 @@ INSERT INTO
 	)
 values
 	(
-		$ 1,
-		$ 2,
-		$ 3,
-		$ 4,
-		$ 5
+		$1,
+		$2,
+		$3,
+		$4,
+		$5
 	) RETURNING *;
 
 -- name: ListEntriesByAccount :many

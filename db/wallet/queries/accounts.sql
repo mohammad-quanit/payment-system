@@ -1,8 +1,8 @@
 -- name: CreateAccount :one
 INSERT INTO
-  accounts (owner_id, name, balance, currency)
+  accounts (owner_id, name, normal_balance, currency)
 VALUES
-  ($ 1, $ 2, $ 3, $ 4) RETURNING *;
+  ($1, $2, $3, $4) RETURNING *;
 
 -- name: GetAccount :one
 SELECT
@@ -10,7 +10,7 @@ SELECT
 FROM
   accounts
 WHERE
-  id = $ 1;
+  id = $1;
 
 -- name: ListAccountsByOwner :many
 SELECT
@@ -28,4 +28,4 @@ SELECT
 FROM
   account_balances
 WHERE
-  account_id = $ 1;
+  account_id = $1;
